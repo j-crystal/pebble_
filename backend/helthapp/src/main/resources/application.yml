@@ -1,0 +1,6 @@
+# AI 설정 - Gemini API만 사용
+ai:
+  gemini:
+    api-key: "AIzaSyAtJlYmcdY5vkKY8-lMqc7-iOMM6mJEg_Q"
+    base-url: https://generativelanguage.googleapis.com/v1beta
+    model: gemini-2.0-flash

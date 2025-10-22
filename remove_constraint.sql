@@ -1,0 +1,54 @@
+-- health_data 테이블의 unique_user_date 제약 조건 제거 (MySQL 호환 버전)
+
+-- 방법 1: 직접 인덱스 이름으로 제거
+ALTER TABLE health_data DROP INDEX unique_user_date;
+
+-- 방법 2: 만약 위 방법이 실패하면, 제약 조건 이름으로 제거
+-- ALTER TABLE health_data DROP CONSTRAINT unique_user_date;
+
+-- 방법 3: 만약 위 방법들도 실패하면, 테이블 재생성
+-- (주의: 이 방법은 데이터를 백업해야 함)
+-- 
+-- 1. 데이터 백업
+-- CREATE TABLE health_data_backup AS SELECT * FROM health_data;
+-- 
+-- 2. 기존 테이블 삭제
+-- DROP TABLE health_data;
+-- 
+-- 3. 제약 조건 없이 테이블 재생성
+-- CREATE TABLE health_data (
+--     id BIGINT AUTO_INCREMENT PRIMARY KEY,
+--     user_id BIGINT NOT NULL,
+--     record_date TIMESTAMP NOT NULL,
+--     weight DECIMAL(5,2),
+--     body_fat_percentage DECIMAL(5,2),
+--     muscle_mass DECIMAL(5,2),
+--     steps INT,
+--     calories_burned INT,
+--     exercise_type ENUM('WALKING', 'RUNNING', 'CYCLING', 'SWIMMING', 'WEIGHT_TRAINING', 'YOGA', 'OTHER'),
+--     exercise_duration INT,
+--     exercise_intensity ENUM('LOW', 'MODERATE', 'HIGH'),
+--     sleep_hours DECIMAL(4,2),
+--     sleep_quality ENUM('POOR', 'FAIR', 'GOOD', 'EXCELLENT'),
+--     water_intake DECIMAL(5,2),
+--     mood ENUM('VERY_BAD', 'BAD', 'NEUTRAL', 'GOOD', 'VERY_GOOD'),
+--     energy_level INT,
+--     stress_level INT,
+--     meal_type ENUM('BREAKFAST', 'LUNCH', 'DINNER', 'SNACK'),
+--     total_calories INT,
+--     total_protein DECIMAL(6,2),
+--     total_carbs DECIMAL(6,2),
+--     total_fat DECIMAL(6,2),
+--     notes TEXT,
+--     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+--     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+--     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+--     INDEX idx_user_record_date (user_id, record_date),
+--     INDEX idx_record_date (record_date)
+-- );
+-- 
+-- 4. 데이터 복원
+-- INSERT INTO health_data SELECT * FROM health_data_backup;
+-- 
+-- 5. 백업 테이블 삭제
+-- DROP TABLE health_data_backup;
